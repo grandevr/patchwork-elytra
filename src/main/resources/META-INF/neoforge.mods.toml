@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="patchworkglider"
+version="1.0.0"
+displayName="Patchwork Glider"
+description='''
+A crude, short-lived elytra stitched together from leather and sailcloth.
+It can't be crafted, repaired or enchanted, and it tears apart once its
+durability runs out. Found only as a rare treasure in structure chests.
+'''
+
+[[dependencies.patchworkglider]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.patchworkglider]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

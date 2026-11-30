@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "entries": [
+    "patchworkglider:simple_dungeon",
+    "patchworkglider:abandoned_mineshaft",
+    "patchworkglider:desert_pyramid",
+    "patchworkglider:jungle_temple",
+    "patchworkglider:stronghold_corridor",
+    "patchworkglider:woodland_mansion",
+    "patchworkglider:ancient_city",
+    "patchworkglider:pillager_outpost",
+    "patchworkglider:shipwreck_treasure"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "patchworkglider:add_item",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.05
+    }
+  ],
+  "item": "patchworkglider:patchwork_glider"
+}
