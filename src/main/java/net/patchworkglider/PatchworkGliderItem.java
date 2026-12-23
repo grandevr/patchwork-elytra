@@ -4,13 +4,16 @@ import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 /**
@@ -25,9 +28,30 @@ public class PatchworkGliderItem extends ElytraItem {
 
     // ---- Durability (from the config) -------------------------------------
 
+    /**
+     * Keeps each glider's max durability in step with the durability setting. It is written onto
+     * the stack on the server, so clients (whose own config may differ) always show the server's
+     * value. When the setting changes, the wear is scaled so a half-worn glider stays half-worn
+     * instead of suddenly breaking or getting a free repair.
+     */
     @Override
-    public int getMaxDamage(ItemStack stack) {
-        return Config.SPEC.isLoaded() ? Config.DURABILITY.get() : super.getMaxDamage(stack);
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (!level.isClientSide && Config.SPEC.isLoaded()) {
+            syncMaxDamage(stack);
+        }
+    }
+
+    public static void syncMaxDamage(ItemStack stack) {
+        int wanted = Config.DURABILITY.get();
+        int current = stack.getMaxDamage();
+        if (current == wanted || current <= 0) {
+            return;
+        }
+        int damage = stack.getDamageValue();
+        int scaled = (int) Math.round((double) damage * wanted / current);
+        stack.set(DataComponents.MAX_DAMAGE, wanted);
+        // Never let the rescale itself destroy a glider that still had durability left.
+        stack.setDamageValue(Math.min(scaled, wanted - 1));
     }
 
     // ---- Flight -------------------------------------------------------------

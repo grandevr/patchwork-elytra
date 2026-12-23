@@ -13,6 +13,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.patchworkglider.Config;
+import net.patchworkglider.PatchworkGliderItem;
 
 /**
  * Adds one {@code item} to the loot when the conditions pass (normally a loot table id) and a roll
@@ -37,7 +38,11 @@ public class AddItemModifier extends LootModifier {
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
         float finalChance = Math.min(1.0f, chance * Config.LOOT_RARITY.get().multiplier);
         if (finalChance > 0 && context.getRandom().nextFloat() < finalChance) {
-            generatedLoot.add(new ItemStack(item));
+            ItemStack stack = new ItemStack(item);
+            if (stack.getItem() instanceof PatchworkGliderItem) {
+                PatchworkGliderItem.syncMaxDamage(stack);
+            }
+            generatedLoot.add(stack);
         }
         return generatedLoot;
     }

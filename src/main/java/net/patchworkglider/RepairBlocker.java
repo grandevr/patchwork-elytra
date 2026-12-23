@@ -14,9 +14,16 @@ public final class RepairBlocker {
         return stack.is(ModItems.PATCHWORK_GLIDER.get());
     }
 
-    /** Anvil: no combining two gliders, no material repair, no enchanted books, no renaming-as-loophole. */
+    /**
+     * Anvil: nothing may go in the second slot next to a glider (no combining, no material repair,
+     * no enchanted books), and a glider can't be used as the second item either.
+     * Renaming (glider alone in the first slot) is still allowed, since it doesn't repair anything.
+     */
     @SubscribeEvent
     public static void onAnvilUpdate(AnvilUpdateEvent event) {
+        if (event.getRight().isEmpty()) {
+            return;
+        }
         if (isGlider(event.getLeft()) || isGlider(event.getRight())) {
             event.setCanceled(true);
         }

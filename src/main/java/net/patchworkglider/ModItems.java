@@ -8,7 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModItems {
     /**
      * Registered default. The live value comes from {@link Config#DURABILITY}
-     * through {@link PatchworkGliderItem#getMaxDamage}.
+     * and is written onto each stack by {@link PatchworkGliderItem#syncMaxDamage}.
      */
     public static final int DEFAULT_DURABILITY = 300;
 
