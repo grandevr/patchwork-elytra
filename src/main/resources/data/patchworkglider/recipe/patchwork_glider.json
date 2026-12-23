@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    { "type": "patchworkglider:recipe_enabled" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BSB",
+    "LPL",
+    "L L"
+  ],
+  "key": {
+    "B": { "item": "minecraft:bone" },
+    "S": { "item": "minecraft:string" },
+    "L": { "item": "minecraft:leather" },
+    "P": { "item": "minecraft:phantom_membrane" }
+  },
+  "result": {
+    "count": 1,
+    "id": "patchworkglider:patchwork_glider"
+  }
+}

@@ -1,5 +1,6 @@
 package net.patchworkglider.loot;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -11,23 +12,33 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
+import net.patchworkglider.Config;
 
-/** Adds one of {@code item} to the generated loot when all conditions (table id + random chance) pass. */
+/**
+ * Adds one {@code item} to the loot when the conditions pass (normally a loot table id) and a roll
+ * of {@code chance} times the configured rarity multiplier succeeds.
+ */
 public class AddItemModifier extends LootModifier {
     public static final MapCodec<AddItemModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst)
             .and(BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(m -> m.item))
+            .and(Codec.floatRange(0, 1).fieldOf("chance").forGetter(m -> m.chance))
             .apply(inst, AddItemModifier::new));
 
     private final Item item;
+    private final float chance;
 
-    public AddItemModifier(LootItemCondition[] conditions, Item item) {
+    public AddItemModifier(LootItemCondition[] conditions, Item item, float chance) {
         super(conditions);
         this.item = item;
+        this.chance = chance;
     }
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-        generatedLoot.add(new ItemStack(item));
+        float finalChance = Math.min(1.0f, chance * Config.LOOT_RARITY.get().multiplier);
+        if (finalChance > 0 && context.getRandom().nextFloat() < finalChance) {
+            generatedLoot.add(new ItemStack(item));
+        }
         return generatedLoot;
     }
 

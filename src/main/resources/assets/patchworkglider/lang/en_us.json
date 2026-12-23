@@ -1,5 +1,14 @@
 {
   "item.patchworkglider.patchwork_glider": "Patchwork Glider",
   "item.patchworkglider.patchwork_glider.desc": "Leather and sailcloth, stitched over a bone frame",
-  "item.patchworkglider.patchwork_glider.warning": "Can't be repaired or enchanted. Tears apart when worn out."
+  "item.patchworkglider.patchwork_glider.warning": "Can't be repaired or enchanted. Tears apart when worn out.",
+  "patchworkglider.configuration.title": "Patchwork Glider Settings",
+  "patchworkglider.configuration.section.patchworkglider.common.toml": "Patchwork Glider Settings",
+  "patchworkglider.configuration.section.patchworkglider.common.toml.title": "Patchwork Glider Settings",
+  "patchworkglider.configuration.durability": "Durability (seconds of flight)",
+  "patchworkglider.configuration.durability.tooltip": "300 = 5 minutes. A normal elytra has 432.",
+  "patchworkglider.configuration.lootRarity": "Chest loot rarity",
+  "patchworkglider.configuration.lootRarity.tooltip": "How often gliders show up in structure chests.",
+  "patchworkglider.configuration.craftingRecipe": "Crafting recipe",
+  "patchworkglider.configuration.craftingRecipe.tooltip": "Turn the crafting recipe on or off. Applies when a world loads, or after /reload."
 }

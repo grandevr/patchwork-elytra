@@ -8,8 +8,8 @@ version="1.0.0"
 displayName="Patchwork Glider"
 description='''
 A crude, short-lived elytra stitched together from leather and sailcloth.
-It can't be crafted, repaired or enchanted, and it tears apart once its
-durability runs out. Found only as a rare treasure in structure chests.
+It can't be repaired or enchanted, and it tears apart once its
+durability runs out. Found in structure chests, and optionally craftable.
 '''
 
 [[dependencies.patchworkglider]]

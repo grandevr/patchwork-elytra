@@ -4,11 +4,8 @@
     {
       "condition": "neoforge:loot_table_id",
       "loot_table_id": "minecraft:chests/stronghold_corridor"
-    },
-    {
-      "condition": "minecraft:random_chance",
-      "chance": 0.04
     }
   ],
-  "item": "patchworkglider:patchwork_glider"
+  "item": "patchworkglider:patchwork_glider",
+  "chance": 0.04
 }

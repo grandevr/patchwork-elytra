@@ -23,6 +23,13 @@ public class PatchworkGliderItem extends ElytraItem {
         super(properties);
     }
 
+    // ---- Durability (from the config) -------------------------------------
+
+    @Override
+    public int getMaxDamage(ItemStack stack) {
+        return Config.SPEC.isLoaded() ? Config.DURABILITY.get() : super.getMaxDamage(stack);
+    }
+
     // ---- Flight -------------------------------------------------------------
 
     @Override

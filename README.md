@@ -9,11 +9,19 @@ The Patchwork Glider is a rough set of wings made from leather and sailcloth sti
 - **Lasts about 5 minutes** of flight, compared with about 7 minutes for a normal elytra.
 - **Can't be repaired.** Phantom membranes, anvils and grindstones won't fix it.
 - **Can't be enchanted**, so no Mending or Unbreaking.
-- **Can't be crafted.** You have to find one.
+- **Can be crafted** (you can turn this off in the settings).
+
+## Crafting
+
+| | | |
+|---|---|---|
+| Bone | String | Bone |
+| Leather | Phantom Membrane | Leather |
+| Leather | | Leather |
 
 ## Where to find it
 
-There's a small chance of finding one in these structure chests:
+There's a small chance of finding one in these structure chests. These are the chances with the default "Rare" setting:
 
 | Where | Chance per chest |
 |---|---|
@@ -26,6 +34,16 @@ There's a small chance of finding one in these structure chests:
 | Pillager outposts | 4% |
 | Shipwreck treasure chests | 4% |
 | Mineshafts | 3% |
+
+## Settings
+
+Open **Mods**, pick **Patchwork Glider** and press **Config**. You can also edit `config/patchworkglider-common.toml` in your Minecraft folder.
+
+- **Durability:** how many seconds of flight a glider lasts. The default is 300 (5 minutes).
+- **Chest loot rarity:** Off, Super rare, Rare or Common. Super rare is a quarter of the chances above and Common is three times them. Off means it never shows up in chests.
+- **Crafting recipe:** on or off. The default is on. A change applies the next time you load a world.
+
+On a server, the server's settings are the ones that count.
 
 ## Installing
 

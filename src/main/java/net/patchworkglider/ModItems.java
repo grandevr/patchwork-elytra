@@ -6,14 +6,17 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModItems {
-    /** Vanilla elytra has 432. One point is lost per second of gliding, so this is 5 minutes of flight. */
-    public static final int DURABILITY = 300;
+    /**
+     * Registered default. The live value comes from {@link Config#DURABILITY}
+     * through {@link PatchworkGliderItem#getMaxDamage}.
+     */
+    public static final int DEFAULT_DURABILITY = 300;
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PatchworkGlider.MODID);
 
     public static final DeferredItem<PatchworkGliderItem> PATCHWORK_GLIDER = ITEMS.register("patchwork_glider",
             () -> new PatchworkGliderItem(new Item.Properties()
-                    .durability(DURABILITY)
+                    .durability(DEFAULT_DURABILITY)
                     .rarity(Rarity.UNCOMMON)));
 
     private ModItems() {}
