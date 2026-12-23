@@ -1,35 +1,34 @@
-# Patchwork Glider (Minecraft 1.21.1, NeoForge)
+# Patchwork Glider
 
-A crude, short-lived elytra stitched together from leather, sailcloth and a red-dyed patch over a bone frame.
+A Minecraft 1.21.1 mod for NeoForge that adds a homemade, temporary elytra.
 
-* Glides exactly like an elytra (fireworks work too).
-* Durability 100 (vanilla elytra: 432), so about 100 seconds of gliding. Change `ModItems.DURABILITY` to tune.
-* Unlike an elytra it does not stop at 1 durability: when it runs out it tears apart and is gone.
-* Cannot be repaired: no phantom membrane, no anvil combining, no grindstone or crafting-grid combining.
-* Cannot be enchanted: no enchanting table, no books on an anvil, so no Mending or Unbreaking.
-* No crafting recipe. Only found as a rare extra item in structure chests:
+The Patchwork Glider is a rough set of wings made from leather and sailcloth stitched over a bone frame. It flies just like a normal elytra (fireworks work too), but it only lasts for about 5 minutes of gliding. When it wears out, it tears apart and is gone for good.
 
-| Chest | Chance per chest |
+## How it works
+
+- **Lasts about 5 minutes** of flight, compared with about 7 minutes for a normal elytra.
+- **Can't be repaired.** Phantom membranes, anvils and grindstones won't fix it.
+- **Can't be enchanted**, so no Mending or Unbreaking.
+- **Can't be crafted.** You have to find one.
+
+## Where to find it
+
+There's a small chance of finding one in these structure chests:
+
+| Where | Chance per chest |
 |---|---|
-| Jungle temple | 8% |
-| Woodland mansion | 8% |
-| Ancient city | 6% |
-| Dungeon | 5% |
-| Desert temple | 5% |
-| Stronghold corridor | 4% |
-| Pillager outpost | 4% |
-| Shipwreck treasure | 4% |
-| Mineshaft | 3% |
+| Jungle temples | 8% |
+| Woodland mansions | 8% |
+| Ancient cities | 6% |
+| Dungeons | 5% |
+| Desert temples | 5% |
+| Stronghold corridors | 4% |
+| Pillager outposts | 4% |
+| Shipwreck treasure chests | 4% |
+| Mineshafts | 3% |
 
-Chances live in `src/main/resources/data/patchworkglider/loot_modifiers/*.json` (`random_chance`).
+## Installing
 
-## Building
-
-Needs Java 21 and internet access to maven.neoforged.net and Mojang's servers.
-
-```
-./gradlew build
-```
-
-The jar is written to `build/libs/patchworkglider-1.21.1-1.0.0.jar`. Drop it in your `mods` folder.
-`./gradlew runClient` starts a test client; the glider is in the Tools & Utilities creative tab.
+1. Install NeoForge for Minecraft 1.21.1.
+2. Put `patchworkglider-1.21.1-1.0.0.jar` in your `mods` folder.
+3. Start the game.

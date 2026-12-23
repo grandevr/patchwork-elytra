@@ -6,8 +6,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModItems {
-    /** Vanilla elytra has 432. One point is lost per second of gliding, so this is ~100 s of flight. */
-    public static final int DURABILITY = 100;
+    /** Vanilla elytra has 432. One point is lost per second of gliding, so this is 5 minutes of flight. */
+    public static final int DURABILITY = 300;
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PatchworkGlider.MODID);
 
