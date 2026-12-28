@@ -1,8 +1,11 @@
 name: Release
 
+# Publishes a GitHub release whenever main has a mod_version (gradle.properties) that hasn't
+# been released yet. To put out a new version, bump mod_version and push.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,18 +15,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check whether this version is already released
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
+          echo "tag=v$v" >> "$GITHUB_OUTPUT"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-java@v4
+        if: steps.version.outputs.exists == 'false'
         with:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+        if: steps.version.outputs.exists == 'false'
       - name: Build
+        if: steps.version.outputs.exists == 'false'
         run: chmod +x gradlew && ./gradlew build --no-daemon
       - name: Publish release
+        if: steps.version.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" build/libs/*.jar \
+          gh release create "${{ steps.version.outputs.tag }}" build/libs/*.jar \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Patchwork Glider ${GITHUB_REF_NAME#v}" \
+            --target "$GITHUB_SHA" \
+            --title "Patchwork Glider ${{ steps.version.outputs.version }}" \
             --notes-file .github/release-notes.md
